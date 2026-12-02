@@ -1,3 +1,4 @@
+import { GrantUserPickerComponent } from './grant-user-picker.component';
 import { Component, DestroyRef, NgZone, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -166,7 +167,7 @@ function mergeBrands(a: readonly string[], b: readonly string[]): string[] {
 @Component({
   selector: 'hug-wiki-access',
   standalone: true,
-  imports: [CommonModule, FormsModule, WikiStepUpComponent],
+  imports: [CommonModule, FormsModule, WikiStepUpComponent, GrantUserPickerComponent],
   templateUrl: './wiki-access.component.html',
   styleUrl: './wiki-access.component.scss',
 })
