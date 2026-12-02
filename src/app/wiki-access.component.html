@@ -33,16 +33,14 @@
 
     <div class="wiki-field">
       <label for="wiki-access-user">User subject</label>
-      <input
-        id="wiki-access-user"
+      <hug-wiki-grant-user-picker
         name="userSubject"
+        inputId="wiki-access-user"
+        testId="wiki-access-user"
         [ngModel]="userSubject()"
         (ngModelChange)="userSubject.set($event)"
-        data-testid="wiki-access-user"
-        aria-describedby="wiki-access-user-help wiki-access-user-err"
-        [attr.aria-invalid]="userInvalid()"
-        autocomplete="off"
-      />
+        describedBy="wiki-access-user-help wiki-access-user-err"
+        [invalid]="userInvalid()"></hug-wiki-grant-user-picker>
       <p class="wiki-field__help" id="wiki-access-user-help">
         The user's stable Casdoor subject (e.g. <code>google:alice&#64;gmail.com</code>).
       </p>
