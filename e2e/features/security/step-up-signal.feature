@@ -38,24 +38,24 @@ Feature: The wiki BFF's step-up refusals are recognisable on the wire
   So a privileged editor is offered the check and nobody else ever is
 
   Scenario: a domain admin's superadmin-surface read is a role refusal that carries no step-up signal
-    Given "admin-domain-a" is logged in
-    When "admin-domain-a" GETs "/bff/wiki/superadmin/audit" capturing the step-up signal
+    Given "e2e-admin" is logged in
+    When "e2e-admin" GETs "/bff/wiki/superadmin/audit" capturing the step-up signal
     Then the captured response was a 403 without any step-up signal
 
   Scenario: a plain user's superadmin-surface read is a role refusal that carries no step-up signal
-    Given "plain-user" is logged in
-    When "plain-user" GETs "/bff/wiki/superadmin/audit" capturing the step-up signal
+    Given "e2e-user" is logged in
+    When "e2e-user" GETs "/bff/wiki/superadmin/audit" capturing the step-up signal
     Then the captured response was a 403 without any step-up signal
 
   Scenario: with the gate armed, a superadmin without a fresh MFA stamp is refused the audit trail
     Given the platform MFA step-up gate is armed on this stack
-    And "superadmin" is logged in
-    When "superadmin" GETs "/bff/wiki/superadmin/audit" capturing the step-up signal
+    And "e2e-superadmin" is logged in
+    When "e2e-superadmin" GETs "/bff/wiki/superadmin/audit" capturing the step-up signal
     Then the captured response status was 403
 
   @issue:wiki-bff-api-35
   Scenario: with the gate armed, a superadmin's refusal names its step-up flavour
     Given the platform MFA step-up gate is armed on this stack
-    And "superadmin" is logged in
-    When "superadmin" GETs "/bff/wiki/superadmin/audit" capturing the step-up signal
+    And "e2e-superadmin" is logged in
+    When "e2e-superadmin" GETs "/bff/wiki/superadmin/audit" capturing the step-up signal
     Then the captured response was a 403 carrying a conforming step-up signal

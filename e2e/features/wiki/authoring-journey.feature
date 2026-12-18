@@ -16,23 +16,23 @@ Feature: Wiki authoring journey — create, edit, publish; a superadmin audits i
   So an independent superadmin can confirm what was authored
 
   Scenario: an admin authors and publishes a page; a superadmin sees it audited
-    Given "admin-domain-a" is logged in in their own context
-    And "superadmin" is logged in in their own context
-    When "admin-domain-a" starts a new wiki page
-    And "admin-domain-a" sets the editor slug to "authoring-journey"
-    And "admin-domain-a" sets the editor title to "Authoring journey"
-    And "admin-domain-a" writes the seed markdown in the editor body
-    And "admin-domain-a" saves the editor
-    Then "admin-domain-a" lands on the wiki page view for "authoring-journey"
-    And "admin-domain-a" sees the wiki page title "Authoring journey"
-    And "admin-domain-a" sees the rendered wiki body containing "reference link"
-    And "admin-domain-a" sees the rendered wiki body containing "inline code"
-    When "admin-domain-a" opens the editor for the wiki page "authoring-journey"
-    And "admin-domain-a" sets the editor title to "Authoring journey (revised)"
-    And "admin-domain-a" saves the editor
-    Then "admin-domain-a" lands on the wiki page view for "authoring-journey"
-    And "admin-domain-a" sees the wiki page title "Authoring journey (revised)"
-    When "admin-domain-a" publishes the wiki page
-    Then "admin-domain-a" sees the publish message containing "Published version"
-    When "superadmin" navigates to "/wiki/manage"
-    Then "superadmin" sees the audit trail containing "authoring-journey"
+    Given "e2e-admin" is logged in in their own context
+    And "e2e-superadmin" is logged in in their own context
+    When "e2e-admin" starts a new wiki page
+    And "e2e-admin" sets the editor slug to "authoring-journey"
+    And "e2e-admin" sets the editor title to "Authoring journey"
+    And "e2e-admin" writes the seed markdown in the editor body
+    And "e2e-admin" saves the editor
+    Then "e2e-admin" lands on the wiki page view for "authoring-journey"
+    And "e2e-admin" sees the wiki page title "Authoring journey"
+    And "e2e-admin" sees the rendered wiki body containing "reference link"
+    And "e2e-admin" sees the rendered wiki body containing "inline code"
+    When "e2e-admin" opens the editor for the wiki page "authoring-journey"
+    And "e2e-admin" sets the editor title to "Authoring journey (revised)"
+    And "e2e-admin" saves the editor
+    Then "e2e-admin" lands on the wiki page view for "authoring-journey"
+    And "e2e-admin" sees the wiki page title "Authoring journey (revised)"
+    When "e2e-admin" publishes the wiki page
+    Then "e2e-admin" sees the publish message containing "Published version"
+    When "e2e-superadmin" navigates to "/wiki/manage"
+    Then "e2e-superadmin" sees the audit trail containing "authoring-journey"

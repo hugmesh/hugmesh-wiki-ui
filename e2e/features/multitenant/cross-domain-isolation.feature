@@ -22,35 +22,35 @@ Feature: Cross-domain wiki isolation — a domain admin cannot reach another bra
   So a compromised domain-A admin token cannot read or mutate domain-B's wiki
 
   Scenario: a domain-B admin is denied the superadmin access list at the BFF (403)
-    Given "admin-domain-a" is logged in in their own context
-    And "admin-domain-b" is logged in in their own context
-    When "admin-domain-b" GETs "/bff/wiki/superadmin/access"
+    Given "e2e-admin" is logged in in their own context
+    And "e2e-tenant2-admin" is logged in in their own context
+    When "e2e-tenant2-admin" GETs "/bff/wiki/superadmin/access"
     Then the response status is 403
 
   Scenario: a domain-B admin cannot publish a domain-A page (cross-domain write DENY)
-    Given "admin-domain-a" is logged in in their own context
-    And "admin-domain-b" is logged in in their own context
-    When "admin-domain-a" authors the wiki page "iso-a-page" via the API
-    And "admin-domain-b" attempts to publish the wiki page "iso-a-page" via the API
+    Given "e2e-admin" is logged in in their own context
+    And "e2e-tenant2-admin" is logged in in their own context
+    When "e2e-admin" authors the wiki page "iso-a-page" via the API
+    And "e2e-tenant2-admin" attempts to publish the wiki page "iso-a-page" via the API
     Then the response status is one of 403 or 404
 
   Scenario: a domain admin cannot reach the superadmin audit surface via the BFF (403)
-    Given "admin-domain-a" is logged in in their own context
-    When "admin-domain-a" GETs "/bff/wiki/superadmin/audit"
+    Given "e2e-admin" is logged in in their own context
+    When "e2e-admin" GETs "/bff/wiki/superadmin/audit"
     Then the response status is 403
 
   Scenario: each domain admin reaches only their own wiki content shell (parallel ALLOW)
-    Given "admin-domain-a" has a seeded session in their own context
-    And "admin-domain-b" has a seeded session in their own context
-    When "admin-domain-a" navigates to "/wiki/pages"
-    And "admin-domain-b" navigates to "/wiki/pages"
-    Then "admin-domain-a" sees the "wiki-pages-title" view
-    And "admin-domain-b" sees the "wiki-pages-title" view
+    Given "e2e-admin" has a seeded session in their own context
+    And "e2e-tenant2-admin" has a seeded session in their own context
+    When "e2e-admin" navigates to "/wiki/pages"
+    And "e2e-tenant2-admin" navigates to "/wiki/pages"
+    Then "e2e-admin" sees the "wiki-pages-title" view
+    And "e2e-tenant2-admin" sees the "wiki-pages-title" view
 
   Scenario: a domain admin is denied the manage view while the superadmin is allowed (parallel DENY+ALLOW)
-    Given "admin-domain-a" has a seeded session in their own context
-    And "superadmin" has a seeded session in their own context
-    When "admin-domain-a" navigates to "/wiki/manage"
-    And "superadmin" navigates to "/wiki/manage"
-    Then "admin-domain-a" is sent to the wiki forbidden screen
-    And "superadmin" sees the "wiki-manage-active-title" view
+    Given "e2e-admin" has a seeded session in their own context
+    And "e2e-superadmin" has a seeded session in their own context
+    When "e2e-admin" navigates to "/wiki/manage"
+    And "e2e-superadmin" navigates to "/wiki/manage"
+    Then "e2e-admin" is sent to the wiki forbidden screen
+    And "e2e-superadmin" sees the "wiki-manage-active-title" view

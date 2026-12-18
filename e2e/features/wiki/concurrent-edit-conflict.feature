@@ -16,21 +16,21 @@ Feature: Concurrent wiki edit — stale expectedVersion 409, reload-latest, resa
   And let them reload the latest version and re-apply their change
 
   Scenario: two writers edit the same page; the stale save conflicts then recovers
-    Given "admin-domain-a" is logged in in their own context
-    And "superadmin" is logged in in their own context
-    And "admin-domain-a" authors the wiki page "concurrent-demo" via the API
-    When "admin-domain-a" opens the editor for the wiki page "concurrent-demo"
-    And "superadmin" opens the editor for the wiki page "concurrent-demo"
-    And "admin-domain-a" sets the editor title to "First writer wins the race"
-    And "admin-domain-a" saves the editor
-    Then "admin-domain-a" lands on the wiki page view for "concurrent-demo"
-    When "superadmin" sets the editor title to "Second writer was stale"
-    And "superadmin" saves the editor
-    Then "superadmin" sees the editor error containing "changed by someone else"
-    And "superadmin" sees the "wiki-editor-reload" affordance
-    When "superadmin" reloads the latest version
-    Then "superadmin" sees the editor notice containing "Reloaded to version"
-    When "superadmin" sets the editor title to "Second writer was stale"
-    And "superadmin" saves the editor
-    Then "superadmin" lands on the wiki page view for "concurrent-demo"
-    And "superadmin" sees the wiki page title "Second writer was stale"
+    Given "e2e-admin" is logged in in their own context
+    And "e2e-superadmin" is logged in in their own context
+    And "e2e-admin" authors the wiki page "concurrent-demo" via the API
+    When "e2e-admin" opens the editor for the wiki page "concurrent-demo"
+    And "e2e-superadmin" opens the editor for the wiki page "concurrent-demo"
+    And "e2e-admin" sets the editor title to "First writer wins the race"
+    And "e2e-admin" saves the editor
+    Then "e2e-admin" lands on the wiki page view for "concurrent-demo"
+    When "e2e-superadmin" sets the editor title to "Second writer was stale"
+    And "e2e-superadmin" saves the editor
+    Then "e2e-superadmin" sees the editor error containing "changed by someone else"
+    And "e2e-superadmin" sees the "wiki-editor-reload" affordance
+    When "e2e-superadmin" reloads the latest version
+    Then "e2e-superadmin" sees the editor notice containing "Reloaded to version"
+    When "e2e-superadmin" sets the editor title to "Second writer was stale"
+    And "e2e-superadmin" saves the editor
+    Then "e2e-superadmin" lands on the wiki page view for "concurrent-demo"
+    And "e2e-superadmin" sees the wiki page title "Second writer was stale"

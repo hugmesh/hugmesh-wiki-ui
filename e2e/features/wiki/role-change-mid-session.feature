@@ -18,16 +18,16 @@ Feature: Role change mid-session — a revoked capability propagates to an open 
   So a downgraded operator immediately loses the write surface
 
   Scenario: an admin downgraded to a granted MOD loses write nav + affordance live
-    Given "admin-domain-a" has a seeded session
-    When "admin-domain-a" navigates to "/wiki/pages"
-    Then "admin-domain-a" sees the "pages" nav item
-    And "admin-domain-a" sees the "new" nav item
-    And "admin-domain-a" sees the "access" nav item
-    And "admin-domain-a" sees the "wiki-new-page" affordance
-    When the session roles for "admin-domain-a" are re-synced to "mod,wiki"
-    Then "admin-domain-a" does not see the "new" nav item
-    And "admin-domain-a" does not see the "access" nav item
-    And "admin-domain-a" does not see the "wiki-new-page" affordance
-    And "admin-domain-a" sees the "pages" nav item
-    When "admin-domain-a" navigates to "/wiki/new"
-    Then "admin-domain-a" is sent to the wiki forbidden screen
+    Given "e2e-admin" has a seeded session
+    When "e2e-admin" navigates to "/wiki/pages"
+    Then "e2e-admin" sees the "pages" nav item
+    And "e2e-admin" sees the "new" nav item
+    And "e2e-admin" sees the "access" nav item
+    And "e2e-admin" sees the "wiki-new-page" affordance
+    When the session roles for "e2e-admin" are re-synced to "mod,wiki"
+    Then "e2e-admin" does not see the "new" nav item
+    And "e2e-admin" does not see the "access" nav item
+    And "e2e-admin" does not see the "wiki-new-page" affordance
+    And "e2e-admin" sees the "pages" nav item
+    When "e2e-admin" navigates to "/wiki/new"
+    Then "e2e-admin" is sent to the wiki forbidden screen

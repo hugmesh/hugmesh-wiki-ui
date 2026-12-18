@@ -25,87 +25,87 @@ Feature: Wiki console surfaces — per-role ALLOW, DENY and hidden affordances
 
   # ── Content read view (WIKI_READ) ──────────────────────────────────────────
   Scenario: a superadmin reaches the content list (ALLOW)
-    Given "superadmin" has a seeded session
-    When "superadmin" navigates to "/wiki/pages"
-    Then "superadmin" sees the "wiki-pages-title" view
+    Given "e2e-superadmin" has a seeded session
+    When "e2e-superadmin" navigates to "/wiki/pages"
+    Then "e2e-superadmin" sees the "wiki-pages-title" view
 
   Scenario: a domain admin reaches the content list (ALLOW)
-    Given "admin-domain-a" has a seeded session
-    When "admin-domain-a" navigates to "/wiki/pages"
-    Then "admin-domain-a" sees the "wiki-pages-title" view
+    Given "e2e-admin" has a seeded session
+    When "e2e-admin" navigates to "/wiki/pages"
+    Then "e2e-admin" sees the "wiki-pages-title" view
 
   Scenario: a granted MOD (mod AND wiki) reaches the content list read-only (ALLOW)
-    Given "mod-wiki" has a seeded session
-    When "mod-wiki" navigates to "/wiki/pages"
-    Then "mod-wiki" sees the "wiki-pages-title" view
-    And "mod-wiki" does not see the "wiki-new-page" affordance
+    Given "e2e-wiki-mod" has a seeded session
+    When "e2e-wiki-mod" navigates to "/wiki/pages"
+    Then "e2e-wiki-mod" sees the "wiki-pages-title" view
+    And "e2e-wiki-mod" does not see the "wiki-new-page" affordance
 
   Scenario: a bare MOD without the wiki role is bounced from content (DENY)
-    Given "mod-no-wiki" has a seeded session
-    When "mod-no-wiki" navigates to "/wiki/pages"
-    Then "mod-no-wiki" is sent to the wiki forbidden screen
+    Given "e2e-mod" has a seeded session
+    When "e2e-mod" navigates to "/wiki/pages"
+    Then "e2e-mod" is sent to the wiki forbidden screen
     And the forbidden screen explains the missing role
 
   Scenario: a plain user is bounced from content (DENY floor)
-    Given "plain-user" has a seeded session
-    When "plain-user" navigates to "/wiki/pages"
-    Then "plain-user" is sent to the wiki forbidden screen
+    Given "e2e-user" has a seeded session
+    When "e2e-user" navigates to "/wiki/pages"
+    Then "e2e-user" is sent to the wiki forbidden screen
 
   # ── Editor / create (WIKI_WRITE) ────────────────────────────────────────────
   Scenario: an admin reaches the new-page editor (ALLOW)
-    Given "admin-domain-a" has a seeded session
-    When "admin-domain-a" navigates to "/wiki/new"
-    Then "admin-domain-a" sees the "wiki-editor-title" view
+    Given "e2e-admin" has a seeded session
+    When "e2e-admin" navigates to "/wiki/new"
+    Then "e2e-admin" sees the "wiki-editor-title" view
     And every wiki editor field is labelled
 
   Scenario: a granted MOD reader is bounced from the editor (DENY — read-only)
-    Given "mod-wiki" has a seeded session
-    When "mod-wiki" navigates to "/wiki/new"
-    Then "mod-wiki" is sent to the wiki forbidden screen
+    Given "e2e-wiki-mod" has a seeded session
+    When "e2e-wiki-mod" navigates to "/wiki/new"
+    Then "e2e-wiki-mod" is sent to the wiki forbidden screen
 
   # ── Access console (WIKI_WRITE) ─────────────────────────────────────────────
   Scenario: an admin reaches the access (grant/timeout/ban) console (ALLOW)
-    Given "admin-domain-a" has a seeded session
-    When "admin-domain-a" navigates to "/wiki/access"
-    Then "admin-domain-a" sees the "wiki-access-title" view
+    Given "e2e-admin" has a seeded session
+    When "e2e-admin" navigates to "/wiki/access"
+    Then "e2e-admin" sees the "wiki-access-title" view
 
   Scenario: a granted MOD reader is bounced from the access console (DENY)
-    Given "mod-wiki" has a seeded session
-    When "mod-wiki" navigates to "/wiki/access"
-    Then "mod-wiki" is sent to the wiki forbidden screen
+    Given "e2e-wiki-mod" has a seeded session
+    When "e2e-wiki-mod" navigates to "/wiki/access"
+    Then "e2e-wiki-mod" is sent to the wiki forbidden screen
 
   # ── Manage view (WIKI_MANAGE — superadmin only) ─────────────────────────────
   Scenario: a superadmin reaches the management view (ALLOW)
-    Given "superadmin" has a seeded session
-    When "superadmin" navigates to "/wiki/manage"
-    Then "superadmin" sees the "wiki-manage-active-title" view
+    Given "e2e-superadmin" has a seeded session
+    When "e2e-superadmin" navigates to "/wiki/manage"
+    Then "e2e-superadmin" sees the "wiki-manage-active-title" view
 
   Scenario: a domain admin is bounced from the management view (DENY — superadmin only)
-    Given "admin-domain-a" has a seeded session
-    When "admin-domain-a" navigates to "/wiki/manage"
-    Then "admin-domain-a" is sent to the wiki forbidden screen
+    Given "e2e-admin" has a seeded session
+    When "e2e-admin" navigates to "/wiki/manage"
+    Then "e2e-admin" is sent to the wiki forbidden screen
 
   # ── Role-aware menubar — the nav itself never offers a denied destination ───
   Scenario: the menubar offers a superadmin every wiki destination
-    Given "superadmin" has a seeded session
-    When "superadmin" navigates to "/wiki/pages"
-    Then "superadmin" sees the "pages" nav item
-    And "superadmin" sees the "new" nav item
-    And "superadmin" sees the "access" nav item
-    And "superadmin" sees the "manage" nav item
+    Given "e2e-superadmin" has a seeded session
+    When "e2e-superadmin" navigates to "/wiki/pages"
+    Then "e2e-superadmin" sees the "pages" nav item
+    And "e2e-superadmin" sees the "new" nav item
+    And "e2e-superadmin" sees the "access" nav item
+    And "e2e-superadmin" sees the "manage" nav item
 
   Scenario: the menubar offers an admin content + write but not manage
-    Given "admin-domain-a" has a seeded session
-    When "admin-domain-a" navigates to "/wiki/pages"
-    Then "admin-domain-a" sees the "pages" nav item
-    And "admin-domain-a" sees the "new" nav item
-    And "admin-domain-a" sees the "access" nav item
-    And "admin-domain-a" does not see the "manage" nav item
+    Given "e2e-admin" has a seeded session
+    When "e2e-admin" navigates to "/wiki/pages"
+    Then "e2e-admin" sees the "pages" nav item
+    And "e2e-admin" sees the "new" nav item
+    And "e2e-admin" sees the "access" nav item
+    And "e2e-admin" does not see the "manage" nav item
 
   Scenario: the menubar offers a granted MOD only content (read-only)
-    Given "mod-wiki" has a seeded session
-    When "mod-wiki" navigates to "/wiki/pages"
-    Then "mod-wiki" sees the "pages" nav item
-    And "mod-wiki" does not see the "new" nav item
-    And "mod-wiki" does not see the "access" nav item
-    And "mod-wiki" does not see the "manage" nav item
+    Given "e2e-wiki-mod" has a seeded session
+    When "e2e-wiki-mod" navigates to "/wiki/pages"
+    Then "e2e-wiki-mod" sees the "pages" nav item
+    And "e2e-wiki-mod" does not see the "new" nav item
+    And "e2e-wiki-mod" does not see the "access" nav item
+    And "e2e-wiki-mod" does not see the "manage" nav item

@@ -53,36 +53,36 @@ export const SEED_USERS: SeedUser[] = [
   // ── Superadmin — the only role that may reach the Manage view (list-all
   //    overrides + a principal's history + the content audit trail). Is also a
   //    reader + writer (the composites add SUPERADMIN where the cascade requires).
-  { username: 'superadmin', passwordEnv: 'E2E_SUPERADMIN_PASSWORD', provider: 'google', roles: ['superadmin'], kind: 'superadmin', domain: 'domain-a' },
+  { username: 'e2e-superadmin', passwordEnv: 'E2E_SUPERADMIN_PASSWORD', provider: 'google', roles: ['superadmin'], kind: 'superadmin', domain: 'domain-a' },
 
   // ── Domain admins — WIKI_WRITE. May read, author/edit content, and run the
-  //    grant/timeout/ban access console. `admin-domain-a` and `admin-domain-b`
+  //    grant/timeout/ban access console. `e2e-admin` and `e2e-tenant2-admin`
   //    belong to DIFFERENT brands; the cross-user isolation scenarios assert each
   //    is DENIED on the other's domain-scoped wiki resource at the BFF.
-  { username: 'admin-domain-a', passwordEnv: 'E2E_ADMIN_A_PASSWORD', provider: 'google',  roles: ['admin'], kind: 'admin', domain: 'domain-a' },
-  { username: 'admin-domain-b', passwordEnv: 'E2E_ADMIN_B_PASSWORD', provider: 'discord', roles: ['admin'], kind: 'admin', domain: 'domain-b' },
+  { username: 'e2e-admin', passwordEnv: 'E2E_ADMIN_PASSWORD', provider: 'google',  roles: ['admin'], kind: 'admin', domain: 'domain-a' },
+  { username: 'e2e-tenant2-admin', passwordEnv: 'E2E_TENANT2_ADMIN_PASSWORD', provider: 'discord', roles: ['admin'], kind: 'admin', domain: 'domain-b' },
 
   // ── Granted MOD — a moderator who additionally carries the per-service 'wiki'
   //    access role: WIKI_READ via the AND-half (MOD AND WIKI). Reads content but
   //    is DENIED on new/edit/access (no "New page"/"Edit" affordance; the write
   //    guard sends a direct nav to /wiki/forbidden). The ALLOW-but-restricted
   //    surface the requirement's "disabled/hidden + helptext" pairing targets.
-  { username: 'mod-wiki', passwordEnv: 'E2E_MOD_WIKI_PASSWORD', provider: 'google', roles: ['mod', 'wiki'], kind: 'mod-wiki', domain: 'domain-a' },
+  { username: 'e2e-wiki-mod', passwordEnv: 'E2E_WIKI_MOD_PASSWORD', provider: 'google', roles: ['mod', 'wiki'], kind: 'mod-wiki', domain: 'domain-a' },
 
   // ── Bare MOD — moderator WITHOUT the 'wiki' role. The AND-half fails, so this
   //    user is NOT a reader: the content guard bounces them to /wiki/forbidden.
   //    The subtle DENY a path-level hasAnyRole could not express.
-  { username: 'mod-no-wiki', passwordEnv: 'E2E_MOD_PASSWORD', provider: 'discord', roles: ['mod'], kind: 'mod', domain: 'domain-a' },
+  { username: 'e2e-mod', passwordEnv: 'E2E_MOD_PASSWORD', provider: 'discord', roles: ['mod'], kind: 'mod', domain: 'domain-a' },
 
   // ── Plain user — no admin/mod role at all. The floor of the DENY matrix:
   //    even the content view sends them to /wiki/forbidden.
-  { username: 'plain-user', passwordEnv: 'E2E_USER_PASSWORD', provider: 'google', roles: ['user'], kind: 'user', domain: 'domain-a' },
+  { username: 'e2e-user', passwordEnv: 'E2E_USER_PASSWORD', provider: 'google', roles: ['user'], kind: 'user', domain: 'domain-a' },
 
   // ── Domain-B plain reader — a role-less user in domain-b, the victim of the
   //    SUPERADMIN cross-brand targetDomain grant: denied first, then a superadmin
   //    grant that NAMES brand 'domain-b' must enable exactly this user's read
   //    (proving the write landed in the right tenant, not `default`).
-  { username: 'reader-domain-b', passwordEnv: 'E2E_READER_B_PASSWORD', provider: 'discord', roles: ['user'], kind: 'user', domain: 'domain-b' },
+  { username: 'e2e-tenant2-user', passwordEnv: 'E2E_TENANT2_PASSWORD', provider: 'discord', roles: ['user'], kind: 'user', domain: 'domain-b' },
 ];
 
 /**
@@ -165,8 +165,8 @@ export function passwordFor(user: SeedUser): string {
  * audit + override rows.
  *
  * It is derived the SAME way {@link seedSession} builds `hug.session.id`
- * (`<provider>:<username>@example.test`), so a scenario that bans "mod-wiki" and
- * a scenario that seeds "mod-wiki" agree on one subject. A later wave that wires
+ * (`<provider>:<username>@example.test`), so a scenario that bans "e2e-wiki-mod" and
+ * a scenario that seeds "e2e-wiki-mod" agree on one subject. A later wave that wires
  * these @cluster features to a live Casdoor seed only has to make the seeded
  * subjects match this shape (or override this single helper) — no feature file
  * changes.

@@ -23,40 +23,40 @@ Feature: wiki-ui accessibility — skip link, named menubar, roving tabindex, fo
   So I can reach and operate every surface without a mouse
 
   Scenario: the skip link is the first tab stop and moves focus to main
-    Given "admin-domain-a" has a seeded session
-    When "admin-domain-a" navigates to "/wiki/pages"
-    Then "admin-domain-a" can tab to the skip link
+    Given "e2e-admin" has a seeded session
+    When "e2e-admin" navigates to "/wiki/pages"
+    Then "e2e-admin" can tab to the skip link
     And activating the skip link moves focus to the main region
 
   Scenario: the wiki menubar is a named landmark with described items
-    Given "superadmin" has a seeded session
-    When "superadmin" navigates to "/wiki/pages"
+    Given "e2e-superadmin" has a seeded session
+    When "e2e-superadmin" navigates to "/wiki/pages"
     Then the wiki menubar has an accessible name
     And each wiki nav item has an accessible name and help
 
   Scenario: the menubar uses a roving tabindex
-    Given "superadmin" has a seeded session
-    When "superadmin" navigates to "/wiki/pages"
+    Given "e2e-superadmin" has a seeded session
+    When "e2e-superadmin" navigates to "/wiki/pages"
     Then only one wiki nav item is in the tab order
 
   Scenario: arrow keys rove focus along the wiki nav items
-    Given "superadmin" has a seeded session
-    When "superadmin" navigates to "/wiki/pages"
-    And "superadmin" focuses the first wiki nav item
+    Given "e2e-superadmin" has a seeded session
+    When "e2e-superadmin" navigates to "/wiki/pages"
+    And "e2e-superadmin" focuses the first wiki nav item
     Then arrow-key navigation moves focus along the wiki nav items
 
   Scenario: the editor fields are labelled and described
-    Given "admin-domain-a" has a seeded session
-    When "admin-domain-a" navigates to "/wiki/new"
+    Given "e2e-admin" has a seeded session
+    When "e2e-admin" navigates to "/wiki/new"
     Then every wiki editor field is labelled
 
   Scenario: the management sections are named regions
-    Given "superadmin" has a seeded session
-    When "superadmin" navigates to "/wiki/manage"
+    Given "e2e-superadmin" has a seeded session
+    When "e2e-superadmin" navigates to "/wiki/manage"
     Then the "section.wiki-manage__section" region has an accessible name
 
   Scenario: focus returns to the main region after a guarded navigation
-    Given "superadmin" has a seeded session
-    When "superadmin" navigates to "/wiki/manage"
-    Then "superadmin" sees the "wiki-manage-active-title" view
+    Given "e2e-superadmin" has a seeded session
+    When "e2e-superadmin" navigates to "/wiki/manage"
+    Then "e2e-superadmin" sees the "wiki-manage-active-title" view
     And focus is restored to the main region after navigation

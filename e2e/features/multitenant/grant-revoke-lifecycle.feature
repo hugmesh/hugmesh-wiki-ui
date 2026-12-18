@@ -16,28 +16,28 @@ Feature: Grant/revoke lifecycle — grant enables read, Remove/Restore reverse i
   And let Restore lift a ban so the surviving grant reads again
 
   Scenario: grant enables a denied reader; Remove grant denies them again
-    Given "plain-user" is logged in in their own context
-    And "admin-domain-a" is logged in in their own context
-    Then "plain-user"'s wiki read is denied at the BFF
-    When "admin-domain-a" navigates to "/wiki/access"
-    And "admin-domain-a" grants read access to "plain-user"
-    Then "admin-domain-a" sees the access result type "read" and state "active"
-    And "admin-domain-a" sees the "wiki-access-remove" affordance
-    And "plain-user"'s wiki read succeeds at the BFF
-    When "admin-domain-a" clicks remove grant on the result
-    Then "admin-domain-a" sees the access notice containing "Read grant removed"
-    And "plain-user"'s wiki read is denied at the BFF
+    Given "e2e-user" is logged in in their own context
+    And "e2e-admin" is logged in in their own context
+    Then "e2e-user"'s wiki read is denied at the BFF
+    When "e2e-admin" navigates to "/wiki/access"
+    And "e2e-admin" grants read access to "e2e-user"
+    Then "e2e-admin" sees the access result type "read" and state "active"
+    And "e2e-admin" sees the "wiki-access-remove" affordance
+    And "e2e-user"'s wiki read succeeds at the BFF
+    When "e2e-admin" clicks remove grant on the result
+    Then "e2e-admin" sees the access notice containing "Read grant removed"
+    And "e2e-user"'s wiki read is denied at the BFF
 
   Scenario: a ban takes precedence over the grant; Restore lifts it and read returns
-    Given "plain-user" is logged in in their own context
-    And "admin-domain-a" is logged in in their own context
-    When "admin-domain-a" navigates to "/wiki/access"
-    And "admin-domain-a" grants read access to "plain-user"
-    Then "plain-user"'s wiki read succeeds at the BFF
-    When "admin-domain-a" bans "plain-user"
-    Then "admin-domain-a" sees the access result type "banned" and state "active"
-    And "admin-domain-a" sees the "wiki-access-restore" affordance
-    And "plain-user"'s wiki read is denied at the BFF
-    When "admin-domain-a" clicks restore on the result
-    Then "admin-domain-a" sees the access notice containing "Ban lifted"
-    And "plain-user"'s wiki read succeeds at the BFF
+    Given "e2e-user" is logged in in their own context
+    And "e2e-admin" is logged in in their own context
+    When "e2e-admin" navigates to "/wiki/access"
+    And "e2e-admin" grants read access to "e2e-user"
+    Then "e2e-user"'s wiki read succeeds at the BFF
+    When "e2e-admin" bans "e2e-user"
+    Then "e2e-admin" sees the access result type "banned" and state "active"
+    And "e2e-admin" sees the "wiki-access-restore" affordance
+    And "e2e-user"'s wiki read is denied at the BFF
+    When "e2e-admin" clicks restore on the result
+    Then "e2e-admin" sees the access notice containing "Ban lifted"
+    And "e2e-user"'s wiki read succeeds at the BFF
