@@ -19,14 +19,14 @@ Feature: SUPERADMIN cross-brand targetDomain — the grant lands in the named br
   And offer only the brands the server itself accepts, so an unknown one cannot be named
 
   Scenario: a superadmin grant that names the victim's brand lands there and enables read
-    Given "reader-domain-b" is logged in in their own context
-    And "superadmin" is logged in in their own context
-    Then "reader-domain-b"'s wiki read is denied at the BFF
-    When "superadmin" navigates to "/wiki/access"
-    And "superadmin" grants read access to "reader-domain-b" in brand "domain-b"
-    Then "superadmin" sees the access result type "read" and state "active"
-    And "superadmin" sees the access result brand "domain-b"
-    And "reader-domain-b"'s wiki read succeeds at the BFF
+    Given "e2e-tenant2-user" is logged in in their own context
+    And "e2e-superadmin" is logged in in their own context
+    Then "e2e-tenant2-user"'s wiki read is denied at the BFF
+    When "e2e-superadmin" navigates to "/wiki/access"
+    And "e2e-superadmin" grants read access to "e2e-tenant2-user" in brand "domain-b"
+    Then "e2e-superadmin" sees the access result type "read" and state "active"
+    And "e2e-superadmin" sees the access result brand "domain-b"
+    And "e2e-tenant2-user"'s wiki read succeeds at the BFF
 
   # REPLACES "a superadmin grant naming an unknown brand is rejected verbatim (fail-closed
   # 400)". That scenario predated the brand PICKER (hugmesh-wiki-ui#3 /
@@ -43,6 +43,6 @@ Feature: SUPERADMIN cross-brand targetDomain — the grant lands in the named br
   # property that replaced it — that the options really are the server's registry, fetched
   # through the gateway with the bff_ cookie — so that is what this asserts.
   Scenario: the brand picker offers the server's own brands, and cannot name an unknown one
-    Given "superadmin" is logged in in their own context
-    When "superadmin" navigates to "/wiki/access"
-    Then "superadmin" is offered brand "domain-b" and NOT "no-such-brand-zzz"
+    Given "e2e-superadmin" is logged in in their own context
+    When "e2e-superadmin" navigates to "/wiki/access"
+    Then "e2e-superadmin" is offered brand "domain-b" and NOT "no-such-brand-zzz"

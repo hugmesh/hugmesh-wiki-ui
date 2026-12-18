@@ -15,10 +15,10 @@ Feature: Cross-domain content isolation — a brand's pages are invisible to ano
   So a domain-B admin can neither list nor read domain-A content
 
   Scenario: a domain-A page is invisible and unreadable to a domain-B admin
-    Given "admin-domain-a" is logged in in their own context
-    And "admin-domain-b" is logged in in their own context
-    When "admin-domain-a" authors the wiki page "a-secret" via the API
-    Then "admin-domain-a" sees the page "a-secret" in the wiki list
-    And "admin-domain-b" does not see the page "a-secret" in the wiki list
-    When "admin-domain-b" GETs "/bff/wiki/pages/a-secret"
+    Given "e2e-admin" is logged in in their own context
+    And "e2e-tenant2-admin" is logged in in their own context
+    When "e2e-admin" authors the wiki page "a-secret" via the API
+    Then "e2e-admin" sees the page "a-secret" in the wiki list
+    And "e2e-tenant2-admin" does not see the page "a-secret" in the wiki list
+    When "e2e-tenant2-admin" GETs "/bff/wiki/pages/a-secret"
     Then the response status is one of 403 or 404

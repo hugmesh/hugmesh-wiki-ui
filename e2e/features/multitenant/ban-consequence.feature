@@ -16,21 +16,21 @@ Feature: Mid-session ban/timeout consequence — a live reader is cut off then r
   And auto-restore it when a timeout expires
 
   Scenario: an admin bans a reader who first proved read; the reader is cut off
-    Given "mod-wiki" is logged in in their own context
-    And "admin-domain-a" is logged in in their own context
-    When "mod-wiki" navigates to "/wiki/pages"
-    Then "mod-wiki" sees the "wiki-pages-title" view
-    When "admin-domain-a" navigates to "/wiki/access"
-    And "admin-domain-a" bans "mod-wiki"
-    Then "admin-domain-a" sees the access result type "banned" and state "active"
-    When "mod-wiki" navigates to "/wiki/pages"
-    Then "mod-wiki" sees the wiki pages error containing "no longer have permission"
+    Given "e2e-wiki-mod" is logged in in their own context
+    And "e2e-admin" is logged in in their own context
+    When "e2e-wiki-mod" navigates to "/wiki/pages"
+    Then "e2e-wiki-mod" sees the "wiki-pages-title" view
+    When "e2e-admin" navigates to "/wiki/access"
+    And "e2e-admin" bans "e2e-wiki-mod"
+    Then "e2e-admin" sees the access result type "banned" and state "active"
+    When "e2e-wiki-mod" navigates to "/wiki/pages"
+    Then "e2e-wiki-mod" sees the wiki pages error containing "no longer have permission"
 
   Scenario: a timeout cuts read off then auto-restores when the window expires
-    Given "mod-wiki" is logged in in their own context
-    And "admin-domain-a" is logged in in their own context
-    When "mod-wiki" navigates to "/wiki/pages"
-    Then "mod-wiki" sees the "wiki-pages-title" view
-    When "admin-domain-a" times out "mod-wiki" for 5 seconds via the API
-    Then "mod-wiki"'s wiki read is denied at the BFF
-    And "mod-wiki"'s wiki read auto-restores within 30 seconds
+    Given "e2e-wiki-mod" is logged in in their own context
+    And "e2e-admin" is logged in in their own context
+    When "e2e-wiki-mod" navigates to "/wiki/pages"
+    Then "e2e-wiki-mod" sees the "wiki-pages-title" view
+    When "e2e-admin" times out "e2e-wiki-mod" for 5 seconds via the API
+    Then "e2e-wiki-mod"'s wiki read is denied at the BFF
+    And "e2e-wiki-mod"'s wiki read auto-restores within 30 seconds

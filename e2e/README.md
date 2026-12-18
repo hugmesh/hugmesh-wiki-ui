@@ -46,7 +46,7 @@ real write pipeline end to end, with a writer and an independent second user:
 | USER-SITUATIONAL | `features/wiki/role-change-mid-session.feature` | an open admin tab downgraded to granted-MOD (the `hug-session-change` re-sync) drops the New/Access nav + `wiki-new-page` affordance and bounces the next guarded nav — no reload |
 
 The coverage classes pair ALLOW + DENY for every wiki role (superadmin / admin /
-granted-mod / bare-mod / plain-user). They exercise the subtle `(MOD AND WIKI)`
+granted-mod / bare-mod / e2e-user). They exercise the subtle `(MOD AND WIKI)`
 AND-gate: a bare MOD without the `wiki` role is **not** a reader. They also
 exercise the disabled/hidden + helptext surface: the forbidden screen explains
 the missing role, and the access console has field help.

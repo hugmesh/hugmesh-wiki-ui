@@ -15,14 +15,14 @@ Feature: Wiki attachments cross-role — a writer uploads, a reader downloads, a
   While only a writer may upload or delete them
 
   Scenario: an admin uploads; a MOD reader downloads; the non-writer controls are disabled
-    Given "admin-domain-a" is logged in in their own context
-    And "mod-wiki" is logged in in their own context
-    And "admin-domain-a" authors the wiki page "attach-demo" via the API
-    When "admin-domain-a" opens the wiki page "attach-demo"
-    And "admin-domain-a" uploads an attachment "diagram.png" to the current page
-    And "mod-wiki" opens the wiki page "attach-demo"
-    Then "mod-wiki" sees the attachment "diagram.png" in the list
-    And "mod-wiki" downloads the attachment "diagram.png"
-    And "mod-wiki"'s attachment write controls are disabled with role help
-    When "admin-domain-a" deletes the attachment "diagram.png" from the current page
-    Then "mod-wiki" sees no attachments after reloading the wiki page "attach-demo"
+    Given "e2e-admin" is logged in in their own context
+    And "e2e-wiki-mod" is logged in in their own context
+    And "e2e-admin" authors the wiki page "attach-demo" via the API
+    When "e2e-admin" opens the wiki page "attach-demo"
+    And "e2e-admin" uploads an attachment "diagram.png" to the current page
+    And "e2e-wiki-mod" opens the wiki page "attach-demo"
+    Then "e2e-wiki-mod" sees the attachment "diagram.png" in the list
+    And "e2e-wiki-mod" downloads the attachment "diagram.png"
+    And "e2e-wiki-mod"'s attachment write controls are disabled with role help
+    When "e2e-admin" deletes the attachment "diagram.png" from the current page
+    Then "e2e-wiki-mod" sees no attachments after reloading the wiki page "attach-demo"

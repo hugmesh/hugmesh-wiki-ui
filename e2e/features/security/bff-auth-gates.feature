@@ -35,16 +35,16 @@ Feature: Wiki BFF auth gates — the server re-enforces every wiki role boundary
     Then the response status is 401
 
   Scenario: a plain user is rejected by the wiki content read API (403)
-    Given "plain-user" is logged in
-    When "plain-user" GETs "/bff/wiki/pages"
+    Given "e2e-user" is logged in
+    When "e2e-user" GETs "/bff/wiki/pages"
     Then the response status is 403
 
   Scenario: a granted MOD reader is rejected by the wiki write API (403 — read-only)
-    Given "mod-wiki" is logged in
-    When "mod-wiki" attempts to grant wiki access via the API
+    Given "e2e-wiki-mod" is logged in
+    When "e2e-wiki-mod" attempts to grant wiki access via the API
     Then the response status is 403
 
   Scenario: a domain admin is rejected by the wiki superadmin access API (403)
-    Given "admin-domain-a" is logged in
-    When "admin-domain-a" GETs "/bff/wiki/superadmin/access"
+    Given "e2e-admin" is logged in
+    When "e2e-admin" GETs "/bff/wiki/superadmin/access"
     Then the response status is 403
