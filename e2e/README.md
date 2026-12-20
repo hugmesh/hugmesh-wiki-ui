@@ -102,3 +102,7 @@ hugmesh-generator's `make stack-seed` writes (`$E2E_CREDENTIALS_FILE`, or a
 `.e2e-credentials` found by walking up from cwd). There is no built-in literal
 password. If nothing resolves, the suite throws and names `make stack-seed`,
 instead of quietly logging in with a guessable default.
+
+## Seeded sessions against a live gateway
+
+On a live stack, set `E2E_SEED_REAL_SESSION=1`. Each `has a seeded session` step then also signs the persona in through the gateway's `POST /bff/login`, so the page carries a real `bff_` session cookie and can load the remotes the gateway serves only to a signed-in request (hugmesh-generator#618). It uses the same password variables as a full login. Leave it unset for the offline runs, which need no BFF.
