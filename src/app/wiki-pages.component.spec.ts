@@ -73,6 +73,21 @@ describe('WikiPagesComponent (content list)', () => {
     expect(el().querySelector('[data-testid="wiki-edit-getting-started"]')).not.toBeNull();
   });
 
+  it('offers the offline copy and its download once there are pages (hugmesh-generator#1607)', async () => {
+    await render();
+    const read = el().querySelector('[data-testid="wiki-offline-read"]') as HTMLAnchorElement;
+    const dl = el().querySelector('[data-testid="wiki-offline-download"]') as HTMLAnchorElement;
+    expect(read.getAttribute('href')).toBe('/wiki/offline/');
+    expect(dl.getAttribute('href')).toBe('/wiki/offline/download');
+    expect(dl.hasAttribute('download')).toBeTrue();
+  });
+
+  it('offers no offline copy while the wiki has no pages', async () => {
+    wiki.listPages.and.resolveTo({ pages: [] });
+    await render();
+    expect(el().querySelector('[data-testid="wiki-offline-links"]')).toBeNull();
+  });
+
   it('renders the empty state when there are no pages', async () => {
     wiki.listPages.and.resolveTo({ pages: [] });
     await render();
