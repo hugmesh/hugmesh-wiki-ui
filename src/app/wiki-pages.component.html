@@ -120,5 +120,15 @@
         <hug-wiki-step-up (satisfied)="onStepUpSatisfied()" (dismissed)="onStepUpDismissed()" />
       }
     </section>
+    @if (pages().length > 0) {
+      <!-- The offline copy (hugmesh-generator#1607): the published pages as of the last snapshot,
+           served by the mesh's reader behind the same wiki-role check as these pages. -->
+      <p class="wiki-muted wiki-pages__offline" data-testid="wiki-offline-links">
+        Reading without a connection? Open the
+        <a href="/wiki/offline/" data-testid="wiki-offline-read">offline copy</a>, or
+        <a href="/wiki/offline/download" download data-testid="wiki-offline-download">download it as one file</a>
+        for a ZIM reader app such as Kiwix. It holds the published pages as of its last rebuild.
+      </p>
+    }
   }
 </div>
